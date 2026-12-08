@@ -70,14 +70,6 @@ add_action(
       true
     );
 
-    wp_enqueue_script(
-      'astra-child-noshibari-theme-jitsi-js', 
-      get_stylesheet_directory_uri() . '/front/jitsi/main.js',
-      [], 
-      filemtime(get_stylesheet_directory() . '/front/jitsi/main.js'),
-      true
-    );
-
 		wp_enqueue_style( 
 			'astra-child-noshibari-theme-flickity-css',
 			get_stylesheet_directory_uri() . '/front/utils/flickity.css', 
@@ -99,13 +91,24 @@ add_action(
 			'all' 
 		);
 
-		wp_enqueue_style( 
-			'astra-child-noshibari-theme-jitsi-css',
-			get_stylesheet_directory_uri() . '/front/jitsi/main.css', 
-			[], 
-			filemtime(get_stylesheet_directory() . '/front/jitsi/main.css'),
-			'all' 
-		);
+    if ( is_page( 'conferencia' ) ) {
+      
+      wp_enqueue_script(
+        'astra-child-noshibari-theme-jitsi-js',
+        get_stylesheet_directory_uri() . '/front/jitsi/main.js',
+        [],
+        filemtime( get_stylesheet_directory() . '/front/jitsi/main.js' ),
+        true
+      );
+
+      wp_enqueue_style(
+        'astra-child-noshibari-theme-jitsi-css',
+        get_stylesheet_directory_uri() . '/front/jitsi/main.css',
+        [],
+        filemtime( get_stylesheet_directory() . '/front/jitsi/main.css' ),
+        'all'
+      );
+    }
 	}, 
 	999 
 );

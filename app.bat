@@ -1,1 +1,1 @@
-call webpack --env=app
+call "%~dp0node_modules\.bin\webpack.cmd" --env=app

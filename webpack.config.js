@@ -2,7 +2,6 @@ const path = require('path')
 
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const LiveReloadPlugin = require('webpack-livereload-plugin')
-const PolyfillInjectorPlugin = require('webpack-polyfill-injector')
 
 const themename = 'astra-child-noshibari'
 const destdir = path.join(__dirname, themename)
@@ -28,20 +27,18 @@ module.exports = env => {
     watch: true,
     name: 'blank',
     entry: {
-      main: `webpack-polyfill-injector?${JSON.stringify({
-        modules: [
-          paths.entryjs,
-          paths.entryscss
-        ]
-      })}!`
+      main: [
+        paths.entryjs,
+        paths.entryscss
+      ]
     },
     output: {
       path: paths.output,
       publicPath: paths.public,
       filename: '[name].js'
     },
-    mode: 'development',
-    devtool: 'source-map',
+    mode: 'production',
+    devtool: false, // 'source-map',
     module: {
       rules: [
         {
@@ -97,22 +94,6 @@ module.exports = env => {
       ]
     },
     plugins: [
-      new PolyfillInjectorPlugin({
-        singleFile: true,
-        polyfills: [
-          'Array.prototype.fill',
-          'Array.prototype.find',
-          'Array.prototype.findIndex',
-          'Array.prototype.includes',
-          'String.prototype.startsWith',
-          'Array.from',
-          'Object.entries',
-          'Object.values',
-          'Object.assign', 
-          'fetch',
-          'Promise',
-        ]
-      }),
       new MiniCssExtractPlugin({
         filename: paths.cssfilename
       }),
