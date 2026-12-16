@@ -38,15 +38,9 @@ add_action(
 	'wp_enqueue_scripts', 
 	function () {
 
-    wp_enqueue_style('dashicons');
-
-    wp_enqueue_script(
-      'astra-child-noshibari-theme-flickity-js', 
-      get_stylesheet_directory_uri() . '/front/utils/flickity.pkgd.min.js',
-      [], 
-      filemtime(get_stylesheet_directory() . '/front/utils/flickity.pkgd.min.js'),
-      true
-    );
+    if ( is_user_logged_in() ) {
+      wp_enqueue_style('dashicons');
+    }
 
     wp_enqueue_script(
       'astra-child-noshibari-theme-jquery-validate-js', 
@@ -63,7 +57,6 @@ add_action(
       'astra-child-noshibari-theme-app-js', 
       get_stylesheet_directory_uri() . '/front/app/main.js',
       [
-        'astra-child-noshibari-theme-flickity-js',
         'astra-child-noshibari-theme-jquery-validate-js'
       ], 
       filemtime(get_stylesheet_directory() . '/front/app/main.js'),
@@ -71,22 +64,9 @@ add_action(
     );
 
 		wp_enqueue_style( 
-			'astra-child-noshibari-theme-flickity-css',
-			get_stylesheet_directory_uri() . '/front/utils/flickity.css', 
-			[
-        'astra-theme-css'
-      ], 
-			filemtime(get_stylesheet_directory() . '/front/utils/flickity.css'),
-			'all' 
-		);
-
-		wp_enqueue_style( 
 			'astra-child-noshibari-theme-app-css',
 			get_stylesheet_directory_uri() . '/front/app/main.css', 
-			[
-        'dashicons',
-        'astra-child-noshibari-theme-flickity-css'
-      ], 
+			[], 
 			filemtime(get_stylesheet_directory() . '/front/app/main.css'),
 			'all' 
 		);

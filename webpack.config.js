@@ -67,7 +67,10 @@ module.exports = env => {
               loader: 'css-loader'
             },
             {
-              loader: 'sass-loader'
+              loader: 'sass-loader',
+              options: {
+                api: 'modern-compiler'
+              }
             }
           ]
         },

@@ -32,10 +32,12 @@ add_action( 'wp_head', 'noshibari_seo_head_output', 1 );
 
 if ( ! function_exists( 'noshibari_seo_head_output' ) ) {
     function noshibari_seo_head_output() {
-        // Preload de la imagen LCP en la Home para acelerar el móvil
         if ( is_front_page() || is_home() ) {
+            // Preload de la imagen LCP en la Home para acelerar el móvil
             echo "\n<!-- Noshibari SEO: Preload LCP Hero Image -->\n";
             echo '<link rel="preload" as="image" href="https://noshibari.art/wp-content/uploads/sites/5/2024/01/amantis-b-1024x467.png" imagesrcset="https://noshibari.art/wp-content/uploads/sites/5/2024/01/amantis-b-1024x467.png 1024w, https://noshibari.art/wp-content/uploads/sites/5/2024/01/amantis-b-768x350.png 768w, https://noshibari.art/wp-content/uploads/sites/5/2024/01/amantis-b-600x274.png 600w, https://noshibari.art/wp-content/uploads/sites/5/2024/01/amantis-b-300x137.png 300w" imagesizes="(max-width: 1024px) 100vw, 1024px" fetchpriority="high" />' . "\n";
+            // Prefetch script de Analytics 
+            echo '<link rel="dns-prefetch" href="https://www.googletagmanager.com" />' . "\n";
         }
 
         // Directivas noindex para páginas de sistema/carrito

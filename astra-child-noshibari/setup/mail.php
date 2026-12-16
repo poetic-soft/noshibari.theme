@@ -9,7 +9,7 @@ add_action(
     $phpmailer->SMTPAuth = true;
     $phpmailer->Port = 465;
     $phpmailer->Username = 'hola@noshibari.com';
-    $phpmailer->Password = 'JsAU8)0987654';
+    $phpmailer->Password = 'JsAU8)09876543';
     $phpmailer->SMTPSecure = 'ssl';
     $phpmailer->From = 'hola@noshibari.com';
     $phpmailer->FromName = 'NOSHIBARI';    

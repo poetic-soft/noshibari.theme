@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ovhcloud": {
+      "url": "https://mcp.eu.ovhcloud.com/mcp"
+    },
+    "ovh-hosting": {
+      "url": "https://mcp.eu.ovhcloud.com/mcp/v1_hosting_web"
+    }
+  }
+}

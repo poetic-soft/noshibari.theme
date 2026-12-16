@@ -1,7 +1,7 @@
 export default $ => {
 
   const $subscribe = $('.shortcode.subscribe')
-  if($subscribe.length) {    
+  if($subscribe.length) {  
 
     $subscribe
     .each(function() {

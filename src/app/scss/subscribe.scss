@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .shortcode.subscribe {
 
   max-width: 300px;
@@ -8,6 +10,10 @@
     display: flex;
     align-items: flex-start;
     gap: $space;
+
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
 
     .field {
 
